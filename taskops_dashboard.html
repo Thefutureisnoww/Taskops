@@ -157,6 +157,37 @@
     .task-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
     .task-card { display:flex; flex-direction:column; min-height:240px; padding:16px; border:1px solid var(--line); border-radius:4px; background:var(--surface); }
     .task-card:hover { border-color:var(--line-strong); background:var(--surface); }
+    
+/* David - Task card UI improvements */
+.task-card {
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease,
+              transform 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.task-card:has(.status.completed) {
+  border-left: 4px solid var(--green);
+}
+
+.task-card:has(.status.completed) .progress span {
+  background: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-card {
+    transition: none;
+  }
+
+  .task-card:hover {
+    transform: none;
+  }
+}
+
     .card-top { display:flex; justify-content:space-between; align-items:center; gap:12px; }
     .card-kicker { color:var(--faint); font-size:11px; font-weight:500; text-transform:none; }
     .task-icon { width:28px; height:28px; display:grid; place-items:center; border:1px solid var(--line); border-radius:4px; background:var(--surface-2); color:var(--accent); font-family:var(--serif); font-size:13px; font-weight:500; }
