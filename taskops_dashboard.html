@@ -1104,9 +1104,17 @@ function sortTaskList(tasks) {
       return out.slice(0,3);
     }
     function tasksView() {
-    const tasks=relevantTasks();
+    const tasks=sortTaskList(relevantTasks());
       app.innerHTML=`<section class="view"><h1 class="page-title">Tasks</h1><p class="page-subtitle">Review steps, deadlines, and progress across your workspace.</p>
-        <div class="toolbar"><select class="select" id="statusFilter" aria-label="Filter tasks"><option value="all">All statuses</option><option value="active">In progress</option><option value="planned">Not started</option><option value="completed">Completed</option></select><button class="btn primary" data-create>New task</button></div>
+        <div class="toolbar"><select class="select" id="statusFilter" aria-label="Filter tasks"><option value="all">All statuses</option><option value="active">In progress</option><option value="planned">Not started</option><option value="completed">Completed</option></select>
+<select class="select" id="sortTasks" aria-label="Sort tasks">
+  <option value="default">Default order</option>
+  <option value="priority-high">Highest priority</option>
+  <option value="priority-low">Lowest priority</option>
+  <option value="progress-high">Most progress</option>
+  <option value="progress-low">Least progress</option>
+</select>
+<button class="btn primary" data-create>New task</button></div>
         <div class="list">${tasks.length?tasks.map(t=>`<article class="task-row"><div class="task-icon">${plans[t.category]?.icon||'T'}</div><div><h4>${escapeHtml(t.title)}</h4><p>${escapeHtml(t.description)}</p></div><div class="row-progress"><div class="progress-meta"><span>Progress</span><span>${progress(t)}%</span></div><div class="progress" style="margin-bottom:0"><span style="width:${progress(t)}%"></span></div></div><span class="priority ${t.priority}">${escapeHtml(t.priority)} priority</span><button class="btn small" data-open="${escapeHtml(t.id)}">Open</button></article>`).join(''):'<div class="empty">No tasks match this filter.</div>'}</div></section>`;
       const filter=document.getElementById('statusFilter'); filter.value=state.filter; filter.addEventListener('change',()=>{state.filter=filter.value;render();});
       
